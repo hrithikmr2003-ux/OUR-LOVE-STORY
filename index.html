@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+margin:0;
+font-family:Segoe UI;
+color:white;
+text-align:center;
+overflow-x:hidden;
+background:black;
+}
+
+/* ===== LOVE PROGRESSION METER ===== */
+#loveContainer{
+position:fixed;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+width:40px;
+height:60vh;
+border:2px solid #ff4d6d;
+border-radius:25px;
+z-index:999;
+display:flex;
+align-items:flex-end;
+overflow:hidden;
+box-shadow:0 0 15px #ff4d6d;
+}
+
+#loveFill{
+width:100%;
+height:0%;
+background:linear-gradient(to top,#ff4d6d,#ff8fa3);
+transition:height 0.8s;
+}
+
+#loveText{
+position:fixed;
+right:5px;
+top:15%;
+font-size:14px;
+color:#ff8fa3;
+writing-mode:vertical-rl;
+text-orientation:mixed;
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page{
+display:none;
+min-height:100vh;
+padding:40px;
+opacity:0;
+transform:scale(.95);
+transition:1s;
+}
+
+.page.active{
+display:block;
+opacity:1;
+transform:scale(1);
+}
+
+/* BUTTON */
+button{
+padding:12px 24px;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+margin:10px;
+cursor:pointer;
+box-shadow:0 0 15px #ff4d6d;
+}
+
+/* MEDIA */
+img,video{
+width:80%;
+max-width:700px;
+margin:20px auto;
+display:block;
+border-radius:15px;
+}
+
+/* BACKGROUNDS */
+.bg1{background:black;}
+.bg2{background:linear-gradient(120deg,#141e30,#243b55);}
+.bg3{background:linear-gradient(120deg,#42275a,#734b6d);}
+.bg4{background:linear-gradient(120deg,#1f4037,#99f2c8);}
+.bg5{background:linear-gradient(120deg,#000428,#004e92);}
+.bg6{background:linear-gradient(120deg,#232526,#414345);}
+
+/* PASSWORD */
+#lock{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+bottom:-10px;
+animation:float 8s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-120vh);}
+}
+
+/* ===== PROPOSAL HEART BLAST ===== */
+.bigHeart{
+position:fixed;
+font-size:30px;
+pointer-events:none;
+animation:blast 3s linear forwards;
+}
+
+@keyframes blast{
+0%{
+transform:translate(0,0) scale(.5);
+opacity:1;
+}
+100%{
+transform:translate(var(--x),var(--y)) scale(1.5);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOVE METER -->
+<div id="loveText">LOVE ❤️</div>
+<div id="loveContainer">
+<div id="loveFill"></div>
+</div>
+
+<!-- PASSWORD -->
+<div id="lock">
+<h2>Enter Our Secret Password ❤️</h2>
+<input type="password" id="pass">
+<button onclick="unlock()">Enter</button>
+</div>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="pages"></div>
+
+<script>
+
+/* PASSWORD */
+function unlock(){
+const pass = document.getElementById("pass");
+const lock = document.getElementById("lock");
+
+if(pass.value === "01032025"){
+lock.style.display = "none";
+}else{
+alert("Wrong password Kuttah try Again my Shuttu ❤️");
+pass.value="";
+}
+}
+
+const container=document.getElementById("pages");
+let html="";
+
+/* INTRO */
+html+=`
+<div class="page active bg1">
+<h1>This is OUR STORY, Where it all Began 01/03/2025. Welcome KICHAMOLEEEE ❤️</h1>
+<button onclick="nextPage()">Begin</button>
+</div>`;
+
+/* NAV BUTTONS */
+function nav(){
+return `<div>
+<button onclick="prevPage()">⬅ Back</button>
+<button onclick="nextPage()">Next ➡</button>
+</div>`;
+}
+
+/* PHOTO PAGE */
+function photoPage(s,e,title,bg){
+html+=`<div class="page ${bg}">
+<h2>${title}</h2>`;
+for(let i=s;i<=e;i++){
+html+=`<img src="photo${i}.jpg">`;
+}
+html+=nav()+`</div>`;
+}
+
+/* VIDEO PAGE */
+function videoPage(s,e,title,bg){
+html+=`<div class="page ${bg}">
+<h2>${title}</h2>`;
+for(let i=s;i<=e;i++){
+html+=`<video controls>
+<source src="video${i}.mp4" type="video/mp4">
+</video>`;
+}
+html+=nav()+`</div>`;
+}
+
+/* CHAPTERS */
+photoPage(1,10,"WHERE IT ALL STARTED","bg2");
+videoPage(1,3,"Our First Videos","bg3");
+
+photoPage(11,20,"Getting Closer","bg4");
+videoPage(4,6,"Special Moments","bg5");
+
+photoPage(21,30,"Fun Memories","bg6");
+videoPage(7,9,"Trips Together","bg2");
+
+photoPage(31,40,"Beautiful Days","bg3");
+videoPage(10,12,"Emotional Moments","bg4");
+
+photoPage(41,50,"Favorite Memories","bg5");
+videoPage(13,16,"Unforgettable Videos","bg6");
+
+photoPage(51,60,"Recent Memories","bg2");
+videoPage(17,20,"Our Latest Moments","bg3");
+
+/* FINAL PAGE */
+/* ===== PROPOSAL PAGE ===== */
+html+=`
+<div class="page bg1">
+<h1 id="proposalQuestion">Will you marry me and be mine forever? ❤️</h1>
+
+<div id="proposalOptions">
+<button onclick="proposalYes()">YES ❤️</button>
+<button onclick="proposalNo()">NO 🙈</button>
+</div>
+
+${nav()}
+</div>`;
+
+
+/* ===== FINAL ANNIVERSARY PAGE ===== */
+html+=`
+<div class="page bg1">
+<h1>Happy Anniversary ❤️</h1>
+<button onclick="finalMessage()">Click My Promise 💌</button>
+<h2 id="finalText"></h2>
+<button onclick="prevPage()">⬅ Back</button>
+</div>`;
+container.innerHTML=html;
+/* ENTER KEY FOR PASSWORD */
+document.getElementById("pass").addEventListener("keypress", function(e){
+if(e.key === "Enter"){
+unlock();
+}
+});
+
+/* NAVIGATION + LOVE METER */
+const pages=document.querySelectorAll('.page');
+let current=0;
+
+function updateLoveMeter(){
+let percent=(current/(pages.length-1))*100;
+document.getElementById("loveFill").style.height=percent+"%";
+}
+
+function show(i){
+pages.forEach(p=>p.classList.remove('active'));
+pages[i].classList.add('active');
+document.body.className=pages[i].classList[1];
+updateLoveMeter();
+}
+
+function nextPage(){
+if(current<pages.length-1){
+current++;
+show(current);
+}
+}
+
+function prevPage(){
+if(current>0){
+current--;
+show(current);
+}
+}
+
+/* HEART EFFECT */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},700);
+
+/* FINAL MESSAGE */
+function finalMessage(){
+document.getElementById("finalText").innerHTML =
+"I will love you in every lifetime. Forever ❤️";
+}
+
+/* ===== PROPOSAL LOGIC ===== */
+
+let proposalStage = 0;
+
+function proposalYes(){
+if(proposalStage < 4){
+proposalStage = 4;
+showFinalTrap();
+}else{
+heartExplosion();
+}
+}
+
+function proposalNo(){
+proposalStage++;
+showProposalStage();
+}
+
+function showProposalStage(){
+
+const q = document.getElementById("proposalQuestion");
+const o = document.getElementById("proposalOptions");
+
+if(proposalStage === 1){
+q.innerHTML="Are you sure? 🥺";
+o.innerHTML=`
+<button onclick="proposalYes()">YES ❤️</button>
+<button onclick="proposalNo()">Are you Sure</button>`;
+}
+
+else if(proposalStage === 2){
+q.innerHTML="Are you very sure? He will be sad if you say NO 😢";
+o.innerHTML=`
+<button onclick="proposalYes()">YES ❤️</button>
+<button onclick="proposalNo()">Are you very sure?</button>`;
+}
+
+else if(proposalStage === 3){
+q.innerHTML="Please… I will LOVE YOU FOREVER ❤️ Please SAY YES";
+o.innerHTML=`
+<button onclick="proposalYes()">YES ❤️</button>
+<button onclick="proposalNo()">Still No?</button>`;
+}
+
+else if(proposalStage === 4){
+showFinalTrap();
+}
+}
+
+function showFinalTrap(){
+const q = document.getElementById("proposalQuestion");
+const o = document.getElementById("proposalOptions");
+
+q.innerHTML="You are trapped with me in my love forever ❤️";
+o.innerHTML=`<button onclick="heartExplosion()">YES 😍</button>`;
+}
+
+/* HEART EXPLOSION */
+function heartExplosion(){
+
+const q = document.getElementById("proposalQuestion");
+const o = document.getElementById("proposalOptions");
+
+q.innerHTML="WILL YOU MARRY ME? 💍";
+o.innerHTML=`<button onclick="launchHearts()">YES ❤️</button>`;
+}
+
+function launchHearts(){
+
+for(let i=0;i<120;i++){
+let h=document.createElement("div");
+h.className="bigHeart";
+h.innerHTML="❤️";
+
+h.style.left="50%";
+h.style.top="50%";
+
+let x=(Math.random()-0.5)*1200+"px";
+let y=(Math.random()-0.5)*900+"px";
+
+h.style.setProperty("--x",x);
+h.style.setProperty("--y",y);
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),3000);
+}
+}
+
+updateLoveMeter();
+
+</script>
+</body>
+</html>
